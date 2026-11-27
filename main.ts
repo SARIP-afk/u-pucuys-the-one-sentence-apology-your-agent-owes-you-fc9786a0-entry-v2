@@ -34,6 +34,10 @@ if (length < 1 || length > 200 || LINE.trim().length === 0) {
 
 // Write exactly LINE — no trailing newline, so the file holds 113 chars
 // (113 code points, the way the gate counts) and nothing else.
+//
+// The server always sets MAKEFUN_OUTPUT_DIR; the "/output" fallback exists
+// only so the program can be run locally exactly the way the server runs
+// it (MAKEFUN_OUTPUT_DIR=out node main.ts), with the same result.
 const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "entry.txt"), LINE, "utf-8");
